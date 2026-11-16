@@ -1,0 +1,42 @@
+graph TD
+    U["Instructor / Reviewer<br/>(Browser)"] --> FE["Next.js Frontend"]
+    FE -->|HTTPS / REST + SSE| API["FastAPI Backend"]
+    API --> AUTH["Auth & RBAC<br/>(JWT, org-scoped)"]
+    AUTH --> DB[("PostgreSQL + pgvector")]
+    AUTH --> CACHE[("Redis")]
+    API -->|enqueue job| WORKER["Celery Worker"]
+    WORKER --> COORD["LangGraph Coordinator Agent"]
+
+    COORD --> RESEARCH["Research Agent"]
+    COORD --> PLAN["Planning Agent"]
+    COORD --> EXEC["Execution Agent"]
+    COORD --> REC["Recording Agent"]
+    COORD --> NARR["Narration Agent"]
+    COORD --> QA["Quality Assurance Agent"]
+
+    RESEARCH --> MCP_R["Research MCP Server"]
+    EXEC --> MCP_E["Execution MCP Server"]
+    REC --> MCP_REC["Recording MCP Server"]
+    NARR --> MCP_M["Media MCP Server"]
+    QA --> MCP_QA["Evaluation MCP Server"]
+    PLAN --> MCP_C["Content MCP Server"]
+
+    MCP_R -->|allow-listed sources| EXT_DOCS["External Documentation<br/>(untrusted data)"]
+    MCP_E --> SANDBOX["Disposable Docker Sandbox<br/>(isolated, no host access)"]
+    MCP_REC --> SANDBOX
+    MCP_M --> TTS["TTS Provider"]
+    MCP_C --> STORAGE
+
+    SANDBOX --> ARTIFACTS["Execution Artifacts<br/>(stdout/stderr/exit code)"]
+    ARTIFACTS --> DB
+    ARTIFACTS --> STORAGE[("S3-Compatible Object Storage")]
+
+    QA --> GATE1{"Human Approval<br/>Gate: Plan"}
+    GATE1 -->|approved| EXEC
+    QA --> GATE2{"Human Approval<br/>Gate: Final"}
+    GATE2 -->|approved| PUBLISH["Packaging & Publishing"]
+    PUBLISH --> STORAGE
+    PUBLISH --> FE
+
+    WORKER -.->|trace| OTEL["OpenTelemetry"]
+    COORD -.->|prompt/response trace| LANGFUSE["Langfuse"]

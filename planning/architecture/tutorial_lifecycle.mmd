@@ -1,0 +1,31 @@
+stateDiagram-v2
+    [*] --> Draft
+    Draft --> Researching: Start workflow
+    Researching --> PlanReview: Research complete
+    Researching --> Failed: Research agent failure
+
+    PlanReview --> PlanReview: Edit / Regenerate
+    PlanReview --> Executing: Human approves plan (Gate 1)
+    PlanReview --> Cancelled: Instructor cancels
+
+    Executing --> Recording: All steps terminal (pass/fail/aborted)
+    Executing --> Failed: Unrecoverable sandbox error
+
+    Recording --> Narrating: Capture complete
+    Narrating --> Documenting: Narration + subtitles complete
+    Documenting --> QA: Document generated
+
+    QA --> QA: Acknowledge non-blocking findings
+    QA --> PlanReview: Blocking finding routes back to plan
+    QA --> Executing: Blocking finding routes back to execution
+    QA --> FinalReview: No blocking findings
+
+    FinalReview --> Published: Human approves (Gate 2)
+    FinalReview --> PlanReview: Rejected, routed back
+    FinalReview --> Executing: Rejected, routed back
+    FinalReview --> Narrating: Rejected, routed back
+    FinalReview --> Documenting: Rejected, routed back
+
+    Published --> [*]
+    Failed --> [*]
+    Cancelled --> [*]

@@ -1,0 +1,30 @@
+graph TD
+    subgraph "Local Development (Docker Compose) — Implemented target"
+        DC_FE["frontend (Next.js dev server)"]
+        DC_BE["backend (FastAPI/uvicorn)"]
+        DC_WORKER["Celery worker"]
+        DC_PG[("Postgres")]
+        DC_REDIS[("Redis")]
+        DC_MINIO[("MinIO<br/>S3-compatible storage")]
+
+        DC_FE --> DC_BE
+        DC_BE --> DC_PG
+        DC_BE --> DC_REDIS
+        DC_WORKER --> DC_REDIS
+        DC_WORKER --> DC_PG
+        DC_WORKER --> DC_MINIO
+        DC_BE --> DC_MINIO
+    end
+
+    subgraph "Staging / Production — NOT YET DECIDED"
+        PLATFORM["Target platform TBD<br/>(cloud provider / Kubernetes /<br/>managed container service)"]
+        SECRETS["Secrets manager TBD"]
+        MANAGED_PG[("Managed Postgres — TBD")]
+        MANAGED_REDIS[("Managed Redis — TBD")]
+        MANAGED_S3[("Managed S3-compatible storage — TBD")]
+    end
+
+    DC_BE -. "deployment path recorded as ADR<br/>once decided (see planning/decisions/)" .-> PLATFORM
+
+    classDef tbd fill:#f5f5f5,stroke:#999,stroke-dasharray: 5 5;
+    class PLATFORM,SECRETS,MANAGED_PG,MANAGED_REDIS,MANAGED_S3 tbd;

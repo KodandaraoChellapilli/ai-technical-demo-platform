@@ -1,0 +1,38 @@
+sequenceDiagram
+    participant I as Instructor
+    participant C as Coordinator Agent
+    participant R as Research Agent
+    participant P as Planning Agent
+    participant E as Execution Agent
+    participant Rec as Recording Agent
+    participant N as Narration Agent
+    participant Q as QA Agent
+
+    I->>C: Submit learning objective
+    C->>R: Delegate research
+    R->>R: Query Research MCP (authoritative sources)
+    R-->>C: Structured sources + prerequisites
+
+    C->>P: Delegate planning (with sources)
+    P-->>C: Structured instructional plan
+
+    C-->>I: Plan ready for review
+    I->>C: Approve plan (Human Approval Gate 1)
+
+    C->>E: Delegate execution (approved steps only)
+    E->>E: Run commands in disposable sandbox
+    E-->>C: Execution artifacts (exit codes, stdout/stderr)
+
+    C->>Rec: Delegate recording (tied to executed steps)
+    Rec-->>C: Screenshots / recordings
+
+    C->>N: Delegate narration
+    N-->>C: Audio + subtitles
+
+    C->>Q: Delegate QA (expected vs. actual)
+    Q-->>C: QA report (pass/fail/flagged)
+
+    C-->>I: QA report + full bundle ready for review
+    I->>C: Approve & publish (Human Approval Gate 2)
+    C->>C: Package and publish bundle
+    C-->>I: Download link / published tutorial
