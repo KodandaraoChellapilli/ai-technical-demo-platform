@@ -101,7 +101,7 @@ artifacts/       output tutorials/recordings/screenshots/narrations/documents/re
 
 ## Technology Stack
 
-Frontend: Next.js, TypeScript, Tailwind CSS. Backend: Python, FastAPI, Pydantic. AI: LangGraph, provider-abstracted Claude/GPT. Data: PostgreSQL, pgvector, Redis. Automation: Playwright, Docker, FFmpeg. Integration: Python MCP SDK. Background processing: Celery + Redis. Testing: Pytest, Playwright, agent evaluations. Observability: OpenTelemetry, Langfuse. Storage: S3-compatible object storage. Full justification: [`planning/TRD.md`](planning/TRD.md).
+Frontend: Next.js, TypeScript, Tailwind CSS. Backend: Python, FastAPI, Pydantic. AI: LangGraph, provider-abstracted Claude/GPT. Data: PostgreSQL, pgvector, Redis. Automation: Playwright, Docker, FFmpeg. Integration: Python MCP SDK. Background processing: Celery + Redis. Testing: Pytest, Playwright, agent evaluations. Observability: OpenTelemetry, Langfuse. Storage: S3-compatible object storage. Full justification: [`planning/TRD.md`](planning/TRD.md). Specific model recommendations per task (reasoning, research, code/command generation, instructional scripts, screenshot understanding, text-to-speech, speech-to-text, embeddings) — all explicitly marked Recommended, not Implemented — are in [`planning/TRD.md`](planning/TRD.md) §6a.
 
 ## AI Agents
 

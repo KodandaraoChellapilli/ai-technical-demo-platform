@@ -96,7 +96,7 @@
 | trust_tier | enum | `official_docs, vendor_blog, community, unknown` — see [`SECURITY_ACCESS.md`](SECURITY_ACCESS.md) trust boundaries |
 | retrieved_at | timestamptz | |
 | content_hash | text | for dedup / change detection |
-| embedding | vector(1536) | pgvector; for semantic dedup/retrieval across tutorials |
+| embedding | vector(1536) | pgvector; for semantic dedup/retrieval across tutorials. Dimension matches the recommended embedding model (OpenAI `text-embedding-3-small`) — see [`TRD.md`](TRD.md) §6a; if a different embedding model is chosen, update this column's dimension to match |
 
 ### `instructional_plans`
 **Purpose:** One structured plan per tutorial (versioned on regeneration).

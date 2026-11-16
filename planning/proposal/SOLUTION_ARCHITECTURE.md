@@ -66,7 +66,22 @@ Seven MCP servers (Research, Content, Execution, Browser, Recording, Media, Eval
 
 ## 8. Model Selection
 
-Provider-abstracted model layer supporting Claude and GPT model families; no agent hardcodes a specific model, so model selection is a configuration decision per-agent (e.g., a stronger model for planning synthesis, a cheaper/faster model for structured QA-checklist validation). MVP wires up one provider/model pair end-to-end; the abstraction exists to avoid lock-in, not to claim multi-provider support is already tested. Full detail: [`../TRD.md`](../TRD.md) §6.
+Provider-abstracted model layer supporting Claude and GPT model families; no agent hardcodes a specific model, so model selection is a configuration decision per-agent (e.g., a stronger model for planning synthesis, a cheaper/faster model for structured QA-checklist validation). MVP wires up one provider/model pair end-to-end; the abstraction exists to avoid lock-in, not to claim multi-provider support is already tested.
+
+**All models below are recommendations, not implemented integrations** — none has a configured API key or a tested end-to-end run in this repository. Full rationale per row: [`../TRD.md`](../TRD.md) §6a.
+
+| Task category | Recommended model(s) | Responsibility |
+|---|---|---|
+| Main reasoning & orchestration | Claude Sonnet 5.5 (default) / Claude Opus 5.5 (harder domains) / GPT-5-series flagship (second provider) | Plan synthesis, coordinator judgment calls |
+| Technical research | Same model family, called with mandatory tool-use via the Research MCP server | Grounded source discovery and synthesis — never un-sourced answers |
+| Code / command generation | Same model family, low/zero-temperature calling configuration | Drafting the literal shell commands a plan step will execute |
+| Instructional script generation | Same model family, project-specific instructional-writing prompts | Step explanations and the narration transcript derived from them |
+| Image / screenshot understanding | Multimodal image input on the same Claude/GPT model already selected | QA cross-check: does a captured screenshot show the expected state |
+| Text-to-speech (narration) | ElevenLabs (primary) or OpenAI TTS (alternative) — provider ADR pending | Converting narration scripts into per-step audio |
+| Speech-to-text (transcription) | OpenAI Whisper | QA verification that generated narration audio matches its source transcript, before approval |
+| Embeddings / RAG retrieval | OpenAI `text-embedding-3-small` (1536-dim, matches the schema's `vector(1536)` column) or Voyage AI as a Claude-aligned alternative | Semantic dedup/retrieval of research sources across tutorials |
+
+Two of these (image/screenshot QA checks and narration-audio verification via speech-to-text) are newly identified verification opportunities consistent with this platform's "verify, don't assert" principle ([`../AI_GUARDRAILS.md`](../AI_GUARDRAILS.md) §8) — they are not yet reflected in the corresponding [`../FEATURE_TICKETS.md`](../FEATURE_TICKETS.md) tickets (QA Agent, Narration Agent) and should be folded into those tickets' scope when picked up, rather than assumed already planned there.
 
 ## 9. Technology Choices
 

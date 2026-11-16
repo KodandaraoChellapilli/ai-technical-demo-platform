@@ -168,6 +168,16 @@ Plus: [`proposal/SOLUTION_ARCHITECTURE.md`](proposal/SOLUTION_ARCHITECTURE.md), 
 | AI conversation history (genuine transcript; confirmed no other AI tool used) | COMPLETED |
 | Application implementation (frontend/backend/ai/mcp_servers code) | NOT STARTED |
 
+### 28b. Final Submission Status — Proposal/Documentation vs. Application Development
+
+These are two different bodies of work, and this project has only completed the first:
+
+**A. Proposal / documentation work — COMPLETE, submission-ready.**
+All ten required engineering documents, the master plan (this document), the two assignment proposal documents, five architecture diagrams, two ADRs, root `README.md`/`AGENTS.md`/`.env.example`/`.gitignore`, the genuine AI-conversation-history transcript, and the explicit per-task AI model recommendation table. Every item in the §28a requirement-coverage table below is ✅. Nothing in this category claims to be more than it is — proposed architecture and planned tickets, not running software.
+
+**B. Application development — NOT STARTED, by design.**
+No frontend, backend, agent, or MCP server code exists. `docker-compose.yml` is written but untested (no Docker available in this working environment). Zero of the 30 tickets in [`FEATURE_TICKETS.md`](FEATURE_TICKETS.md) have moved past `NOT STARTED`. This is intentional: the master instruction that began this project explicitly required establishing the engineering foundation first and prohibited starting full application implementation. Nothing in categories A above should be read as implying any of category B exists.
+
 ## 29. Completed Tasks
 
 - Repository structure created matching the target monorepo layout.
@@ -181,13 +191,15 @@ Plus: [`proposal/SOLUTION_ARCHITECTURE.md`](proposal/SOLUTION_ARCHITECTURE.md), 
 - Confirmed zero broken relative Markdown links across `planning/`, `README.md`, and `AGENTS.md` (scripted check).
 - Saved the genuine, verbatim transcript of this project's own Claude Code session (the session that produced this entire repository, across all four work requests so far) to [`ai-conversations/claude/2026-11-16_project-foundation-and-verification.md`](ai-conversations/claude/2026-11-16_project-foundation-and-verification.md) — real prompts and real substantive responses, in original order, with only intermediate one-line tool-call progress narration omitted (disclosed explicitly in the file).
 - Asked the project owner directly whether any AI tool outside this Claude Code session (ChatGPT, Gemini, a separate Claude.ai chat) contributed to this project. **Confirmed answer (2026-11-16): no** — this Claude Code session is the only AI conversation involved. Closed out [`ai-conversations/README.md`](ai-conversations/README.md) accordingly; the AI-conversation-history requirement is now fully satisfied, not merely partial.
+- Verified AI model recommendations were explicit enough across the proposal set. The prior passes only documented a generic "Claude/GPT provider abstraction" with no per-task-category model table — added one covering all 8 required categories (main reasoning/orchestration, technical research, code/command generation, instructional script generation, image/screenshot understanding, text-to-speech, speech-to-text, embeddings/RAG) to [`TRD.md`](TRD.md) §6a (full detail) and [`proposal/SOLUTION_ARCHITECTURE.md`](proposal/SOLUTION_ARCHITECTURE.md) §8 (condensed, cross-referenced). Every row is explicitly labeled "Recommended, not Implemented." Also closed a small traceability gap in [`BACKEND_SCHEMA.md`](BACKEND_SCHEMA.md) (`research_sources.embedding`) that specified `vector(1536)` without ever naming which embedding model produces that dimension.
+- Closed the two follow-ups the model-recommendation pass surfaced: [`FEATURE_TICKETS.md`](FEATURE_TICKETS.md) `TICKET-1101` (QA Agent) now explicitly specifies a visual QA check using the recommended vision-capable model against captured screenshots, with its own planted-failure evaluation fixture; `TICKET-0902` (Narration Agent) now explicitly specifies a speech-to-text fidelity check (recommended model: OpenAI Whisper) comparing generated narration audio back against its source transcript, with its own planted-mismatch evaluation fixture. Both are documentation-only additions — the tickets' `Completion status` remains `NOT STARTED`, consistent with no application code existing yet.
 
 ### 28a. Assignment Requirement Coverage (Verification Pass)
 
 | Requirement | Status | Where |
 |---|---|---|
 | Proposed solution explaining system architecture | ✅ Covered | [`proposal/SOLUTION_ARCHITECTURE.md`](proposal/SOLUTION_ARCHITECTURE.md), [`TRD.md`](TRD.md) |
-| Recommended AI models, agents, tools, technologies | ✅ Covered | [`proposal/SOLUTION_ARCHITECTURE.md`](proposal/SOLUTION_ARCHITECTURE.md) §6–9, [`TRD.md`](TRD.md) §6, §16 |
+| Recommended AI models, agents, tools, technologies | ✅ Covered — **strengthened this pass**: explicit per-task model table added (reasoning, research, code gen, script gen, vision, TTS, STT, embeddings) | [`proposal/SOLUTION_ARCHITECTURE.md`](proposal/SOLUTION_ARCHITECTURE.md) §8–9, [`TRD.md`](TRD.md) §6a (new), §16 |
 | Complete workflow from topic input to final tutorial | ✅ Covered | [`APP_FLOW.md`](APP_FLOW.md), §16 above, [`architecture/tutorial_lifecycle.mmd`](architecture/tutorial_lifecycle.mmd) |
 | Research and technical accuracy validation | ✅ Covered | [`SECURITY_ACCESS.md`](SECURITY_ACCESS.md) §9, [`AI_GUARDRAILS.md`](AI_GUARDRAILS.md) §7 |
 | Structured instructional scripts | ✅ Covered | [`BACKEND_SCHEMA.md`](BACKEND_SCHEMA.md) `plan_steps`/`narrations`, [`API_SPECIFICATION.md`](API_SPECIFICATION.md) plan example |
@@ -202,8 +214,8 @@ Plus: [`proposal/SOLUTION_ARCHITECTURE.md`](proposal/SOLUTION_ARCHITECTURE.md), 
 
 ## 30. Pending Tasks
 
-- Everything in [`FEATURE_TICKETS.md`](FEATURE_TICKETS.md) Phases 0 (remainder)–13: Docker Compose bring-up, FastAPI/Next.js skeletons, auth, agents, MCP servers, execution sandbox, recording/narration pipelines, QA, publishing, observability.
-- Selecting and recording ADRs for: realtime transport (SSE vs. WebSocket), research/search provider, TTS provider, staging/production deployment platform, secrets manager.
+- Everything in [`FEATURE_TICKETS.md`](FEATURE_TICKETS.md) Phases 0 (remainder)–13: Docker Compose bring-up, FastAPI/Next.js skeletons, auth, agents, MCP servers, execution sandbox, recording/narration pipelines, QA, publishing, observability. `TICKET-1101` and `TICKET-0902` now explicitly include the visual-QA and narration-STT-verification scope (see §29) — this is documentation scope only; the actual implementation work remains NOT STARTED like every other ticket.
+- Selecting and recording ADRs for: realtime transport (SSE vs. WebSocket), research/search provider, TTS provider, STT provider, embeddings provider, staging/production deployment platform, secrets manager.
 
 ## 31. Blocked Tasks
 

@@ -220,11 +220,11 @@ Priority rule from the master instruction: **get a working Docker-on-Ubuntu MVP 
 - **Completion status:** NOT STARTED.
 
 ### TICKET-0902 — Narration Agent + Narration Preview UI
-- **Objective:** Orchestrate per-step narration generation and regeneration; implement the Narration Preview screen.
+- **Objective:** Orchestrate per-step narration generation and regeneration; implement the Narration Preview screen; verify generated narration audio actually matches its source transcript before it is eligible for approval.
 - **Dependencies:** TICKET-0901.
-- **Acceptance criteria:** Regeneration never deletes the prior-good artifact until the new one succeeds (per [`APP_FLOW.md`](APP_FLOW.md) §10).
-- **Testing requirements:** Integration test for the "regeneration failure preserves prior artifact" guarantee specifically.
-- **Expected files/components:** `ai/agents/narration/`, `frontend/features/narration-preview/`.
+- **Acceptance criteria:** Regeneration never deletes the prior-good artifact until the new one succeeds (per [`APP_FLOW.md`](APP_FLOW.md) §10). **Speech-to-text verification:** after generating narration audio, the Narration Agent transcribes it back to text using the recommended STT model (OpenAI Whisper, `whisper-1` or current equivalent — see [`TRD.md`](TRD.md) §6a) and diffs the result against the source `narrations.transcript`; a mismatch beyond a configured similarity threshold is surfaced as a flagged issue on the narration record, not silently ignored. This closes the same "verify, don't assert" gap for narration that execution artifacts already close for commands (see [`AI_GUARDRAILS.md`](AI_GUARDRAILS.md) §8).
+- **Testing requirements:** Integration test for the "regeneration failure preserves prior artifact" guarantee specifically. Additional test: a fixture where the TTS output is deliberately mismatched against its transcript must be correctly flagged by the STT verification step (mirrors the QA Agent's planted-failure fixture pattern in TICKET-1101).
+- **Expected files/components:** `ai/agents/narration/`, `mcp_servers/media/` (STT tool addition), `frontend/features/narration-preview/`.
 - **Completion status:** NOT STARTED.
 
 ---
@@ -244,11 +244,11 @@ Priority rule from the master instruction: **get a working Docker-on-Ubuntu MVP 
 ## Phase 11: QA and Evaluation
 
 ### TICKET-1101 — QA Agent
-- **Objective:** Implement the QA Agent using the Evaluation MCP server to produce `qa_reports`/`qa_findings`.
-- **Dependencies:** TICKET-0502, TICKET-0602.
-- **Acceptance criteria:** Correctly classifies the deliberately-mismatched fixture step (from TICKET-0502) as `blocking`; correctly passes a fully-matching fixture run with zero blocking findings.
-- **Testing requirements:** This is the agent evaluation suite referenced throughout — must include both a "should pass clean" and "should catch the planted failure" fixture, run in CI.
-- **Expected files/components:** `ai/agents/quality_assurance/`, `tests/agent_evaluations/`.
+- **Objective:** Implement the QA Agent using the Evaluation MCP server to produce `qa_reports`/`qa_findings`, including a visual cross-check that captured screenshots actually show each step's expected state, not just a text-only expected-vs-actual comparison.
+- **Dependencies:** TICKET-0502, TICKET-0602, TICKET-0801 (screenshots must exist before they can be visually checked).
+- **Acceptance criteria:** Correctly classifies the deliberately-mismatched fixture step (from TICKET-0502) as `blocking`; correctly passes a fully-matching fixture run with zero blocking findings. **Visual QA check:** for each step with a captured screenshot, the QA Agent passes the image to the recommended vision-capable model (the multimodal input mode of the project's main reasoning model, e.g., Claude Sonnet 5.5 — see [`TRD.md`](TRD.md) §6a) along with the step's expected outcome, and records a pass/fail/uncertain verdict as a `qa_findings` row distinct from the execution-artifact check; "uncertain" is surfaced to the human reviewer, never silently resolved to "pass."
+- **Testing requirements:** This is the agent evaluation suite referenced throughout — must include both a "should pass clean" and "should catch the planted failure" fixture, run in CI. Additional fixture: a screenshot that does not match its step's expected outcome (e.g., an error dialog where success was expected) must be correctly flagged by the visual QA check, independent of whether the underlying command's exit code was 0.
+- **Expected files/components:** `ai/agents/quality_assurance/`, `mcp_servers/evaluation/` (vision-check tool addition), `tests/agent_evaluations/`.
 - **Completion status:** NOT STARTED.
 
 ### TICKET-1102 — QA Report UI
