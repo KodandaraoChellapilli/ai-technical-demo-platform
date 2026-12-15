@@ -2,6 +2,21 @@
 
 > **Status: Engineering foundation.** This repository currently contains the complete planning, architecture, and documentation foundation for the platform. **No application code has been implemented yet.** See [`planning/PLAN.md`](planning/PLAN.md) for exactly what exists vs. what is planned.
 
+![Status](https://img.shields.io/badge/status-planning_foundation-F59E0B)
+![Python](https://img.shields.io/badge/Python-FastAPI-009688?logo=fastapi&logoColor=white)
+![Next.js](https://img.shields.io/badge/Next.js-TypeScript-000000?logo=nextdotjs&logoColor=white)
+![LangGraph](https://img.shields.io/badge/LangGraph-agents-7C3AED)
+![License](https://img.shields.io/badge/license-MIT-blue)
+
+## What exists today
+
+| Area | State |
+|---|---|
+| Product and technical design | 11 documents in `planning/`: PRD, TRD, app flow, UI/UX brief, backend schema, API spec, security, AI guardrails, tickets, runbook, master plan |
+| Architecture | 5 Mermaid diagrams (system, agent workflow, tutorial lifecycle, database ERD, deployment) and 2 accepted ADRs |
+| Local infrastructure | `docker-compose.yml` defines Postgres, Redis and MinIO only. The app services are not defined yet |
+| Application code | **None yet.** `frontend/`, `backend/`, `ai/` and `mcp_servers/` contain placeholder folders |
+
 ## Project Description
 
 This platform turns a technical learning objective (e.g., "Install Docker on Ubuntu") into a verified, human-approved technical tutorial: a research-grounded instructional plan, real execution evidence from an isolated sandbox, screen recordings/screenshots, generated voice narration and subtitles, written documentation, and an automated QA report — all gated by explicit human approval before anything is published.
